@@ -22,6 +22,8 @@ I'm passionate about **GIS, Remote Sensing, Urban Planning, Earth Observation, a
 - ArcGIS Pro
 - ArcMap
 - QGIS
+- earth engine coder
+- geopandas
 
 ## Remote Sensing & Earth Observation
 - Landsat
@@ -95,11 +97,7 @@ I'm passionate about **GIS, Remote Sensing, Urban Planning, Earth Observation, a
 
 ---
 
-# 📜 Certifications
 
-- (Add your certificates here as you complete them.)
-
----
 
 # 📫 Connect with Me
 
