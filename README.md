@@ -13,6 +13,29 @@ I am passionate about **GIS, Remote Sensing, Earth Observation, Urban Planning, 
 - ArcMap
 - QGIS
 
+### Remote Sensing & Earth Observation
+- Landsat
+- Sentinel-2
+- DEM Analysis
+- NDVI
+- NDWI
+- MNDWI
+- Land Use/Land Cover (LULC) Classification
+- Image Classification
+- Change Detection
+
+### Programming & Geospatial Tools
+- Google Earth Engine (Basic)
+- Python (Basic)
+- GeoPandas (Basic)
+
+### Surveying & Mapping
+- DGPS Survey
+- Cartography
+- Spatial Analysis
+- Urban Sprawl Analysis
+- Cadastral Mapping
+
 ### Remote Sensing
 - Landsat
 - Sentinel-2
