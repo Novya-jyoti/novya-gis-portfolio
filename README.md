@@ -1,19 +1,29 @@
 # 👋 Hi, I'm Novya Jyoti
 
-## 🎓 M.A. Geoinformatics Student | Panjab University, Chandigarh
+🎓 **M.A. Geoinformatics Student** | Panjab University, Chandigarh
 
-I am passionate about **GIS, Remote Sensing, Earth Observation, Urban Planning, and Drone Mapping**. This repository showcases my academic, internship, and personal geospatial projects.
+I'm passionate about **GIS, Remote Sensing, Urban Planning, Earth Observation, and Drone Mapping**. This portfolio showcases my academic, internship, and personal geospatial projects.
 
 ---
 
-## 🛰️ Technical Skills
+# 🌍 About Me
 
-### GIS
+- 🛰️ Master's student specializing in Geoinformatics
+- 🗺️ Experience with GIS mapping, spatial analysis, and remote sensing
+- 📍 Interested in Drone Mapping, Urban Planning, and Earth Observation
+- 🌱 Currently learning Python, GeoPandas, and Google Earth Engine
+- 🚀 Open to GIS, Remote Sensing, and Geospatial internships
+
+---
+
+# 🛠️ Technical Skills
+
+## GIS
 - ArcGIS Pro
 - ArcMap
 - QGIS
 
-### Remote Sensing & Earth Observation
+## Remote Sensing & Earth Observation
 - Landsat
 - Sentinel-2
 - DEM Analysis
@@ -21,84 +31,61 @@ I am passionate about **GIS, Remote Sensing, Earth Observation, Urban Planning, 
 - NDWI
 - MNDWI
 - Land Use/Land Cover (LULC) Classification
-- Image Classification
 - Change Detection
+- Image Processing
 
-### Programming & Geospatial Tools
-- Google Earth Engine (Basic)
+## Programming & Geospatial Tools
 - Python (Basic)
 - GeoPandas (Basic)
+- Google Earth Engine (Basic)
 
-### Surveying & Mapping
+## Surveying & Mapping
 - DGPS Survey
 - Cartography
 - Spatial Analysis
 - Urban Sprawl Analysis
 - Cadastral Mapping
 
-### Remote Sensing
-- Landsat
-- Sentinel-2
-- DEM
-- NDVI
-- NDWI
-- MNDWI
-- LULC Classification
-- Image Processing
+---
 
-### Programming
-- Google Earth Engine (JavaScript)
-- Python (Learning)
-- GeoPandas (Learning)
+# 📚 Currently Learning
 
-### Other
-- DGPS Survey
-- Cartography
-- Urban Sprawl Analysis
-- Spatial Analysis
-- Change Detection
+- Python for GIS
+- GeoPandas
+- Google Earth Engine
+- Git & GitHub
+- Spatial Data Analysis
 
 ---
 
 # 📂 Featured Projects
 
 ## 🏙️ Urban Sprawl Analysis of Dhanbad (2000–2026)
-
-- LULC Classification
+- Land Use/Land Cover Classification
 - Change Detection
-- Built-up Expansion
+- Built-up Expansion Analysis
 - Population Density Mapping
 
----
-
 ## 🌊 River Morphology Analysis
-
-- NDWI
-- MNDWI
-- River Change Detection
+- NDWI & MNDWI
+- River Course Change Detection
 - Waterbody Mapping
 
----
+## 📍 Tamil Nadu Cadastral Mapping
+- DGPS Survey
+- Parcel Digitization
+- Master Plan Preparation
 
 ## 🛰️ Google Earth Engine Projects
-
 - DEM Generation
-- Sentinel-2 Processing
 - NDVI
 - NDWI
+- Sentinel-2 Image Processing
 - LULC Classification
 
 ---
 
-## 📍 Tamil Nadu Cadastral Mapping
-
-- DGPS Survey
-- Parcel Mapping
-- Master Plan Preparation
-
----
-
-## 🛠️ Software
+# 💻 Software
 
 - ArcGIS Pro
 - ArcMap
@@ -108,9 +95,14 @@ I am passionate about **GIS, Remote Sensing, Earth Observation, Urban Planning, 
 
 ---
 
-## 📫 Connect with Me
+# 📜 Certifications
 
-- **LinkedIn:** *(Add your LinkedIn profile link)*
-- **Email:** *(Add your email address)*
+- (Add your certificates here as you complete them.)
 
-Thanks for visiting my portfolio!
+---
+
+# 📫 Connect with Me
+
+- 💼 LinkedIn: www.linkedin.com/in/novya-jyoti-47a041228
+- 📧 Email: njsahota.singh8@gmail.com
+⭐ Thank you for visiting my portfolio!
