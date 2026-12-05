@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandigarh Urban Infrastructure WebGIS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b4d}
+header{background:#102b46;color:white;padding:22px}header h1{margin:0 0 8px;font-size:25px}header p{margin:0;color:#cbd5e1}
+.container{padding:18px}.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:18px}
+.card,.map-card,.side-card{background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px #0000000d}
+.card h3{font-size:14px;color:#64748b;margin:0 0 10px}.card strong{font-size:27px;color:#102b46}
+.controls{background:white;padding:15px;border-radius:10px;margin-bottom:15px;display:flex;gap:12px;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}input{flex:1;min-width:200px}select{min-width:170px}
+button{padding:12px 18px;border:0;border-radius:7px;background:#147d92;color:white;cursor:pointer}
+button:hover{background:#105e70}.content{display:grid;grid-template-columns:1fr 270px;gap:15px}
+.map-card h3,.side-card h3{margin-top:0}#map{height:620px;width:100%;border-radius:8px}
+#categoryStats{line-height:2;font-size:14px}.status{font-size:13px;color:#64748b;margin-top:12px}
+.legend-item{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr}.content{grid-template-columns:1fr}#map{height:450px}}
+</style>
+</head>
+<body>
+<header><h1>Chandigarh Urban Infrastructure WebGIS</h1><p>Interactive Geospatial Mapping and Urban Facility Analysis</p></header>
+<div class="container">
+<section class="dashboard">
+<div class="card"><h3>Facilities in Current View</h3><strong id="total">Loading...</strong></div>
+<div class="card"><h3>Facility Categories</h3><strong id="categories">5</strong></div>
+<div class="card"><h3>Study Area</h3><strong>Chandigarh</strong></div>
+</section>
+<section class="controls">
+<input type="text" id="search" placeholder="Search facilities by name or type...">
+<select id="filter"><option value="All">All Facilities</option><option value="hospital">Hospitals</option><option value="school">Schools</option><option value="pharmacy">Pharmacies</option><option value="bank">Banks</option><option value="toilets">Public Toilets</option></select>
+<button id="refresh">Refresh Data</button>
+</section>
+<section class="content">
+<div class="map-card"><h3>Interactive Facility Map</h3><div id="map"></div><div class="status" id="status">Preparing map...</div></div>
+<aside class="side-card"><h3>Facility Distribution</h3><div id="categoryStats">Waiting for data...</div><hr><h3>Map Legend</h3>
+<div class="legend-item"><span class="dot" style="background:#e74c3c"></span>Hospitals</div>
+<div class="legend-item"><span class="dot" style="background:#2980b9"></span>Schools</div>
+<div class="legend-item"><span class="dot" style="background:#27ae60"></span>Pharmacies</div>
+<div class="legend-item"><span class="dot" style="background:#8e44ad"></span>Banks</div>
+<div class="legend-item"><span class="dot" style="background:#e67e22"></span>Public Toilets</div>
+<p class="status">Data source: OpenStreetMap contributors via Overpass API. Coverage and completeness may vary.</p>
+</aside></section></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([30.7333,76.7794],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
+const facilityLayer=L.layerGroup().addTo(map);let facilities=[];
+const colors={hospital:'#e74c3c',school:'#2980b9',pharmacy:'#27ae60',bank:'#8e44ad',toilets:'#e67e22'};
+async function loadFacilities(){
+ const status=document.getElementById('status');status.textContent='Fetching OpenStreetMap data...';
+ document.getElementById('total').textContent='Loading...';
+ const query='[out:json][timeout:35];(node["amenity"~"hospital|school|pharmacy|bank|toilets"](30.65,76.65,30.85,76.90);way["amenity"~"hospital|school|pharmacy|bank|toilets"](30.65,76.65,30.85,76.90););out center tags;';
+ const servers=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];
+ for(const server of servers){try{
+  status.textContent='Connecting to OpenStreetMap data server...';
+  const response=await fetch(server,{method:'POST',headers:{'Content-Type':'text/plain'},body:query});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  facilities=data.elements.map(item=>({name:item.tags?.name||'Unnamed facility',type:item.tags?.amenity,lat:item.lat??item.center?.lat,lng:item.lon??item.center?.lon})).filter(f=>f.lat!=null&&f.lng!=null&&colors[f.type]);
+  updateDashboard();displayFacilities();
+  status.textContent='Loaded '+facilities.length+' mapped facilities. Data may be incomplete or duplicated.';
+  return;
+ }catch(error){console.warn('Overpass server unavailable:',server,error);}}
+ status.textContent='Facility service unavailable. Please retry later.';
+ document.getElementById('total').textContent='Unavailable';
+ document.getElementById('categoryStats').textContent='Could not retrieve facility data. The basemap remains available.';
+}
+function updateDashboard(){
+ const counts={};facilities.forEach(f=>counts[f.type]=(counts[f.type]||0)+1);
+ document.getElementById('categories').textContent=Object.keys(counts).length;
+ document.getElementById('categoryStats').innerHTML=Object.entries(counts).map(([type,count])=>'<div><b>'+type.toUpperCase()+'</b>: '+count+'</div>').join('')||'No facilities returned.';
+}
+function displayFacilities(){
+ facilityLayer.clearLayers();
+ const selected=document.getElementById('filter').value;
+ const search=document.getElementById('search').value.trim().toLowerCase();
+ const filtered=facilities.filter(f=>(selected==='All'||f.type===selected)&&(f.name.toLowerCase().includes(search)||f.type.toLowerCase().includes(search)));
+ filtered.forEach(f=>{
+  L.circleMarker([f.lat,f.lng],{radius:7,color:colors[f.type],fillColor:colors[f.type],fillOpacity:.85,weight:1})
+   .bindPopup('<b>'+escapeHtml(f.name)+'</b><br>Category: '+escapeHtml(f.type)+'<br>Latitude: '+f.lat.toFixed(5)+'<br>Longitude: '+f.lng.toFixed(5))
+   .addTo(facilityLayer);
+ });
+ document.getElementById('total').textContent=filtered.length;
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+document.getElementById('search').addEventListener('input',displayFacilities);
+document.getElementById('filter').addEventListener('change',displayFacilities);
+document.getElementById('refresh').addEventListener('click',loadFacilities);
+loadFacilities();
+</script>
+</body></html>
